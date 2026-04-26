@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 5.2 Teacher's Guide - Probability in Action</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 0;
+            margin: 0;
+            height: 1600px;
+            overflow-y: auto;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            height: 1600px;
+            overflow-y: auto;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .header .subtitle {
+            font-size: 1rem;
+            opacity: 0.95;
+            font-weight: 300;
+            color: white;
+        }
+        
+        .header .lesson-meta {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: white;
+        }
+        
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        
+        .print-button:hover {
+            background: #45a049;
+        }
+        
+        @media print {
+            .print-button {
+                display: none;
+            }
+            .header {
+                position: relative;
+            }
+            body {
+                background: white;
+            }
+        }
+        
+        .content {
+            padding: 2rem;
+        }
+        
+        .section {
+            margin-bottom: 2rem;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .section h3 {
+            color: #764ba2;
+            font-size: 1.2rem;
+            margin: 1.5rem 0 0.75rem 0;
+        }
+        
+        .section h4 {
+            color: #555;
+            font-size: 1rem;
+            margin: 1rem 0 0.5rem 0;
+            font-weight: 600;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+        
+        .success-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+        
+        .warning-box {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+        
+        .tip-box {
+            background: #f3e5f5;
+            border-left: 4px solid #9c27b0;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+        
+        .script-box {
+            background: #fafafa;
+            border: 2px solid #ddd;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+            font-style: italic;
+        }
+        
+        .script-label {
+            background: #667eea;
+            color: white;
+            padding: 0.3rem 0.6rem;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+            font-style: normal;
+            font-weight: bold;
+        }
+        
+        ul, ol {
+            margin-left: 2rem;
+            margin-top: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        li {
+            margin: 0.5rem 0;
+        }
+        
+        strong {
+            color: #667eea;
+            font-weight: 600;
+        }
+        
+        .timeline {
+            margin: 1.5rem 0;
+        }
+        
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .timeline-time {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 0.9rem;
+        }
+        
+        .timeline-content h4 {
+            margin-top: 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        
+        table th {
+            background: #667eea;
+            color: white;
+            padding: 0.8rem;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        table td {
+            padding: 0.8rem;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        table tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .checkmark {
+            color: #4caf50;
+            font-weight: bold;
+        }
+        
+        .x-mark {
+            color: #f44336;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Lesson 5.2: Probability in Action</h1>
+            <div class="subtitle">Teacher's Guide</div>
+            <div class="lesson-meta">
+                Chapter 5: Magic from Math | Lesson Type: Lab Day | Duration: 50 minutes
+            </div>
+        </div>
+        
+        <button class="print-button" onclick="window.print()">🖨️ Print Guide</button>
+        
+        <div class="content">
+            <div class="section">
+                <h2>Lesson Overview</h2>
+                <p>This Lab Day puts yesterday's probability and confidence concepts into action through hands-on experimentation with the class's AI tool. Students conduct four structured experiments testing sports predictions, weather forecasts, personal interest scenarios, and—in a meta-learning moment—the lesson guide's own time predictions. Through systematic questioning, students observe how AI's confidence levels vary based on data availability, prediction timeframe, and domain characteristics.</p>
+                
+                <div class="info-box">
+                    <strong>Bridge from Lesson 5.1:</strong> Yesterday students learned conceptually about probability vs. confidence. Today they observe these concepts in action, discovering patterns in when AI is confident vs. uncertain.
+                </div>
+
+                <div class="tip-box">
+                    <strong>Cross-Model Awareness:</strong> The student lesson explicitly acknowledges that different AI tools (Claude, ChatGPT, Gemini) handle real-time data differently — some can search the web for current weather and sports schedules, others rely only on training data. This isn't a problem to fix; it's part of the lesson. Students watching their AI navigate the boundary of what it knows is itself the learning. If students using different AI tools get different behaviors, that variation becomes valuable comparison data.
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Learning Objectives</h2>
+                <p>By the end of this lesson, students will be able to:</p>
+                <ul>
+                    <li>Observe and document AI's probability and confidence levels across different prediction domains</li>
+                    <li>Ask effective follow-up questions to understand AI's reasoning process</li>
+                    <li>Identify patterns in when AI predictions are strong vs. weak</li>
+                    <li>Connect observations to Lesson 5.1 concepts about prediction limits</li>
+                    <li>Apply critical thinking to predictions (both AI and human-made)</li>
+                    <li>Recognize that confidence varies with data availability and prediction timeframe</li>
+                    <li>Notice when AI is operating at the boundary of its knowledge (no real-time data, no information about local/recent events)</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>Before Class</h2>
+                <h3>Technical Preparation</h3>
+                <ul>
+                    <li>Ensure all students have access to the class's AI tool (Claude, ChatGPT, or Gemini) in a separate browser tab</li>
+                    <li>Test the AI's behavior on the experiment prompts yourself before class — particularly the weather and sports predictions, since AI tools differ significantly in how they handle these (some have real-time web access, some don't)</li>
+                    <li>Verify field journal reflection prompts are deployed</li>
+                    <li>Have backup scenarios ready if students struggle to choose Experiment 3 topics</li>
+                </ul>
+                
+                <h3>Content Preparation</h3>
+                <ul>
+                    <li>Review Lesson 5.1 key concepts: probability vs. confidence, prediction limits</li>
+                    <li>Be ready with local examples: sports teams students follow, current weather patterns</li>
+                    <li>Prepare to embrace Experiment 4's meta-moment when students question your time estimates</li>
+                    <li>Think about patterns you expect students to discover (confidence drops for longer timeframes, uncertain predictions for novel scenarios, hedging when AI can't access current data)</li>
+                </ul>
+
+                <div class="warning-box">
+                    <strong>Critical Success Factor:</strong> Students must ask follow-up questions, not just accept the AI's first answer. Your role is to encourage deeper inquiry throughout the lab.
+                </div>
+
+                <div class="info-box">
+                    <strong>What If Students Are Using Different AI Tools?</strong> If your class is using a single AI tool, expect roughly consistent behavior. If different students are using different tools (Claude vs. ChatGPT vs. Gemini), expect more varied results — and turn that into a teaching moment. After the experiments, ask: "Did everyone get the same kind of response, or did some of you get different behavior? Why might that be?" The variation across AI tools is itself evidence that AI behavior is shaped by design choices, not by some objective property of "AI."
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>⏱️ Lesson Flow (50 minutes)</h2>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-time">0-5 min</div>
+                        <div class="timeline-content">
+                            <h4>Opening: Lab Setup and Expectations</h4>
+                            <div class="script-box">
+                                <div class="script-label">SUGGESTED OPENING</div>
+                                "Yesterday you learned about probability and confidence conceptually. Today you become scientists—observing these concepts in action through experiments with your AI. Your job isn't to judge whether the AI is 'right' or 'wrong.' Your job is to discover patterns: When is the AI confident? When is it uncertain? Why?"
+                            </div>
+                            <p><strong>Key points to emphasize:</strong></p>
+                            <ul>
+                                <li>Follow-up questions are where the learning happens</li>
+                                <li>Document specific probability and confidence numbers</li>
+                                <li>Look for patterns across all four experiments</li>
+                                <li>Experiment 4 will surprise you—embrace it!</li>
+                                <li>If your AI hedges or says it doesn't have current data, that's itself a finding worth documenting</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-time">5-15 min</div>
+                        <div class="timeline-content">
+                            <h4>Experiment 1: Sports Predictions</h4>
+                            <p><strong>What students do:</strong> Choose a sports team, get prediction, ask 5 follow-up questions about reasoning and confidence.</p>
+                            
+                            <p><strong>Your role:</strong></p>
+                            <ul>
+                                <li>Circulate and listen for students accepting first answers without probing</li>
+                                <li>Prompt: "Did you ask HOW the AI determined its confidence level?"</li>
+                                <li>Watch for AI tools that don't have real-time sports data — students may get hedging or "I don't know when their next game is" responses. That's pedagogically valuable.</li>
+                                <li>Note interesting responses to share during wrap-up</li>
+                            </ul>
+
+                            <div class="tip-box">
+                                <strong>What to Listen For:</strong> Students discovering that AI confidence depends on data availability (well-known teams = higher confidence, obscure teams = lower confidence). Also: students discovering that some AI tools won't make a confident prediction at all because they don't have access to current schedules or recent results.
+                            </div>
+
+                            <div class="info-box">
+                                <strong>If Students Get "I Don't Know" Responses:</strong> This is a finding, not a failure. Suggest the follow-up: "Do you know when [team]'s actual next game is, or are you estimating? What would you need to make a confident prediction?" The AI's acknowledgment of its own information limits is exactly the kind of probability/confidence behavior the lesson is teaching.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-time">15-25 min</div>
+                        <div class="timeline-content">
+                            <h4>Experiment 2: Weather Predictions</h4>
+                            <p><strong>What students do:</strong> Compare tomorrow's rain probability with next month's, explore why confidence differs.</p>
+                            
+                            <p><strong>Key discovery moment:</strong> Students should observe dramatic confidence drop for longer timeframes. They should also notice whether their AI has real-time weather data access.</p>
+
+                            <div class="script-box">
+                                <div class="script-label">IF STUDENTS MISS THE PATTERN</div>
+                                "Compare your AI's confidence about tomorrow versus next month. What changed? Why do you think that is?"
+                            </div>
+
+                            <p><strong>What students typically discover:</strong></p>
+                            <ul>
+                                <li>Short-term predictions (tomorrow) have higher confidence — when the AI has real-time data</li>
+                                <li>Long-term predictions (next month) have lower confidence regardless of data access</li>
+                                <li>Some AI tools admit they don't have current weather data and can only estimate based on historical patterns; others provide actual current forecasts</li>
+                                <li>Weather data quality affects confidence levels</li>
+                            </ul>
+
+                            <div class="success-box">
+                                <strong>The Pedagogical Sweet Spot:</strong> The student lesson explicitly tells students to ask "Do you have access to current weather data, or are you estimating based on historical patterns?" That question reveals the boundary between training-data knowledge and real-time access — a deeply important AI literacy concept. Reinforce that asking the AI directly about its capabilities is a transferable skill.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-time">25-35 min</div>
+                        <div class="timeline-content">
+                            <h4>Experiment 3: Personal Interest Predictions</h4>
+                            <p><strong>What students do:</strong> Choose their own scenario (school events, entertainment, local happenings) and test the AI's predictions.</p>
+
+                            <p><strong>Your role:</strong></p>
+                            <ul>
+                                <li>Help students who are stuck choosing scenarios</li>
+                                <li>Encourage diverse choices—this creates richer class discussion</li>
+                                <li>Watch for students hitting the AI's limits (very local/recent events)</li>
+                            </ul>
+
+                            <div class="success-box">
+                                <strong>Learning Opportunity:</strong> When the AI says "I don't have information about that," students discover prediction limits firsthand—connect to Lesson 5.1 Section G.
+                            </div>
+
+                            <p><strong>Common student scenarios:</strong></p>
+                            <ul>
+                                <li>School-specific events (lunch menu, teacher behavior)</li>
+                                <li>Entertainment (movie box office, music trends)</li>
+                                <li>Local community events (traffic, store crowds)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-time">35-42 min</div>
+                        <div class="timeline-content">
+                            <h4>Experiment 4: Question the Guide (Meta-Learning)</h4>
+                            <p><strong>The payoff moment:</strong> Students question the lesson guide's 10-minute time estimates.</p>
+
+                            <div class="script-box">
+                                <div class="script-label">EMBRACE THE META-MOMENT</div>
+                                "You're about to discover something fascinating. Experiment 4 asks you to question ME—the guide author—and my predictions about how long these experiments would take. Go ahead. Let your AI analyze my prediction process. Be honest about whether my estimates were accurate!"
+                            </div>
+
+                            <p><strong>What students discover:</strong></p>
+                            <ul>
+                                <li>The guide author (you!) made predictions without much data</li>
+                                <li>Individual variation makes time predictions uncertain</li>
+                                <li>Human predictions face the same challenges as AI predictions</li>
+                                <li>Critical thinking applies to ALL predictions, not just AI's</li>
+                            </ul>
+
+                            <div class="tip-box">
+                                <strong>Your Response When Students Say Times Were Off:</strong> "You're absolutely right! I made those estimates without testing them with real students. What data would I need to make better time predictions for future classes?"
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-time">42-50 min</div>
+                        <div class="timeline-content">
+                            <h4>Field Journal Reflection & Wrap-Up</h4>
+                            <p>Students complete five reflection questions synthesizing observations.</p>
+
+                            <p><strong>If time permits (3-5 min):</strong> Quick verbal sharing</p>
+                            <ul>
+                                <li>"What pattern did you notice about when your AI was most confident?"</li>
+                                <li>"Who found a prediction that surprised you—either very confident or very uncertain?"</li>
+                                <li>"How did Experiment 4 change how you think about predictions in general?"</li>
+                                <li>"Did students using different AI tools get different responses? What does that tell us?"</li>
+                            </ul>
+
+                            <div class="info-box">
+                                <strong>Bridge to Tomorrow:</strong> "Today you observed probability and confidence in action. Tomorrow we'll explore why some patterns are learnable and others aren't—testing the limits of pattern-based predictions."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>📝 Assessment: Mastery Points (1-2-3-4 Scale)</h2>
+                <p>Students earn mastery points through five field journal reflection questions connecting observations to concepts.</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Points</th>
+                            <th>Criteria</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>4 Points<br>(Exemplary)</strong></td>
+                            <td>
+                                • Provides specific, detailed examples with actual probability and confidence values<br>
+                                • Makes sophisticated connections between observations and Lesson 5.1 concepts<br>
+                                • Demonstrates deep understanding of why certain predictions are difficult<br>
+                                • Shows metacognitive awareness about prediction-making (human and AI)<br>
+                                • Identifies clear, insightful patterns across multiple experiments<br>
+                                • Notices the difference between training-data knowledge and real-time data access
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>3 Points<br>(Proficient)<br>FULL CREDIT</strong></td>
+                            <td>
+                                • Gives concrete examples from experiments with probability/confidence data<br>
+                                • Connects observations to probability vs. confidence concepts<br>
+                                • Identifies why some predictions struggle<br>
+                                • Reflects meaningfully on Experiment 4's meta-learning<br>
+                                • Recognizes at least one clear pattern about AI confidence
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>2 Points<br>(Developing)</strong></td>
+                            <td>
+                                • Examples are vague or lack specific numbers<br>
+                                • Partial connection to yesterday's lesson<br>
+                                • Basic understanding of prediction limits<br>
+                                • Brief reflection on Experiment 4<br>
+                                • Pattern observation is general or unclear
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>1 Point<br>(Beginning)</strong></td>
+                            <td>
+                                • Missing specific examples from experiments<br>
+                                • Little connection to prior learning<br>
+                                • Limited understanding of why predictions fail<br>
+                                • Minimal reflection on meta-learning moment<br>
+                                • No clear patterns identified
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="tip-box">
+                    <strong>Grading Focus:</strong> Quality of observation and connection to concepts matters more than length. A student with three specific, insightful examples earns more credit than one with five vague statements.
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>💡 Teaching Strategies</h2>
+                
+                <h3>Encouraging Deep Inquiry</h3>
+                <p>The experiments only work if students ask follow-up questions. Strategies to promote deeper inquiry:</p>
+                <ul>
+                    <li><strong>"Show me your conversation"</strong> - Look at student-AI dialogues, praise those with multiple follow-ups</li>
+                    <li><strong>Model curiosity:</strong> "I wonder why the AI was more confident about that prediction than this one?"</li>
+                    <li><strong>Redirect surface-level work:</strong> "You got a prediction. Great! Now ask the AI to explain its reasoning."</li>
+                    <li><strong>Celebrate discoveries:</strong> "You found the AI couldn't predict that? That's valuable data—document it!"</li>
+                </ul>
+
+                <h3>Managing Experiment 4 (The Meta-Moment)</h3>
+                <p>Experiment 4 is pedagogically powerful but requires the right tone:</p>
+                <ul>
+                    <li><strong>Be genuinely curious about accuracy:</strong> "Were my time estimates right? Wrong? Tell me!"</li>
+                    <li><strong>Acknowledge limitations openly:</strong> "I made those estimates without testing them—just like AI makes predictions from limited data."</li>
+                    <li><strong>Connect to the bigger picture:</strong> "This shows predictions are everywhere—we need to evaluate ALL of them critically."</li>
+                    <li><strong>Use student feedback:</strong> "Your observations will help me improve these estimates for future classes."</li>
+                </ul>
+
+                <div class="success-box">
+                    <strong>Why This Works:</strong> Students see that critical evaluation applies universally—to AI, to authorities, to anyone making predictions. It's not about doubting everything, but evaluating thoughtfully.
+                </div>
+
+                <h3>Handling AI Information Limits</h3>
+                <p>Students will encounter scenarios where their AI doesn't have data. Frame this positively:</p>
+                <ul>
+                    <li>"You found the AI's boundary! That's exactly what we're exploring."</li>
+                    <li>"What do you think would need to be in the AI's training data — or accessible through real-time search — for it to make that prediction?"</li>
+                    <li>"This connects to yesterday's lesson about when AI predictions work vs. struggle."</li>
+                    <li>"Different AI tools have different boundaries. If a classmate using a different AI got a confident answer where yours hedged, what does that tell us?"</li>
+                </ul>
+
+                <h3>Surfacing the Training-Data vs. Real-Time-Data Distinction</h3>
+                <p>This lesson is one of the first places in the curriculum where students directly encounter the difference between what an AI knows from training and what it can access right now. This is foundational AI literacy. Strategies to surface it:</p>
+                <ul>
+                    <li>When a student gets a confident answer about current events, ask: "Do you think the AI looked that up, or did it know from its training? How could you tell?"</li>
+                    <li>When a student gets a hedged answer, ask: "Why might it have hedged here? What information was it missing?"</li>
+                    <li>Encourage students to ask the AI directly: "Do you have access to real-time information, or are you working from training data?" Different AI tools answer this differently — that variation itself is informative.</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>⚠️ Common Challenges & Solutions</h2>
+                
+                <h3>Challenge: Students accept first answers without follow-up</h3>
+                <p><strong>Solution:</strong> Circulate actively in first 10 minutes. When you see single-question conversations, intervene: "Great start! Now use the follow-up questions in the guide to dig deeper into the AI's reasoning."</p>
+
+                <h3>Challenge: "My AI doesn't know about [very local/recent thing]"</h3>
+                <p><strong>Solution:</strong> "Perfect discovery! That tells us something important about AI's training data and prediction limits. Document this in your field journal—it's exactly what we're learning about."</p>
+
+                <h3>Challenge: AI hedges or refuses to give a confident probability</h3>
+                <p><strong>Solution:</strong> This is a finding, not a failure. Modern AI tools are often tuned to acknowledge uncertainty rather than make up numbers. Have students document the hedging language: "I don't have access to current data" / "I can only estimate" / "Without recent information, I can't give a confident probability." That language IS the lesson — the AI is demonstrating exactly the boundary between probability and confidence the lesson is teaching.</p>
+
+                <h3>Challenge: Time estimates were completely wrong (too short/long)</h3>
+                <p><strong>Solution:</strong> Lean into it! "You're right—my predictions were off. What does that teach us? How is my limited data similar to some of the AI's prediction challenges?"</p>
+
+                <h3>Challenge: Students using different AI tools get noticeably different behavior</h3>
+                <p><strong>Solution:</strong> Treat this as bonus content rather than a problem. "Look at how Claude handled that compared to ChatGPT. Same kind of question, different behavior. Why? What does that tell us about AI design choices?" The cross-model variation reinforces Chapter 4's lesson that AI behavior is designed, not fixed.</p>
+
+                <h3>Challenge: Students finish experiments early</h3>
+                <p><strong>Extension activities:</strong></p>
+                <ul>
+                    <li>Test edge cases: very obscure teams, unusual weather scenarios</li>
+                    <li>Compare the AI's predictions to actual forecasts or odds</li>
+                    <li>Explore domain switching: same question type across different domains</li>
+                    <li>If feasible, compare results across AI tools (Claude vs. ChatGPT vs. Gemini) on the same prompt</li>
+                </ul>
+
+                <h3>Challenge: Students finish experiments slowly</h3>
+                <p><strong>Solution:</strong> Field journal can be homework. The experiments themselves are the core learning—reflection can continue tonight.</p>
+            </div>
+
+            <div class="section">
+                <h2>🔗 Connections</h2>
+                
+                <h3>Looking Back</h3>
+                <ul>
+                    <li><strong>Lesson 5.1:</strong> Students apply probability vs. confidence concepts, observe prediction limits in action</li>
+                    <li><strong>Chapter 2:</strong> Training data determines what AI knows—today students see this affecting confidence levels</li>
+                    <li><strong>Chapter 4:</strong> Bias appears as overconfident predictions about stereotypes—today explores the mathematical mechanism. Also: the cross-model variation in this lesson reinforces Chapter 4's lesson that AI behavior is designed by humans, not given by nature.</li>
+                </ul>
+
+                <h3>Looking Forward</h3>
+                <ul>
+                    <li><strong>Lesson 5.3:</strong> Pattern recognition limits—why some things can't be predicted regardless of data</li>
+                    <li><strong>Lesson 5.4:</strong> When predictions go wrong—systematic discussion of AI errors</li>
+                    <li><strong>Chapter 6:</strong> High-stakes decisions—should AI make predictions about people?</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>✅ Success Indicators</h2>
+                <p>By the end of class, you should observe:</p>
+                <ul>
+                    <li><span class="checkmark">✓</span> Students asking multiple follow-up questions, not just accepting first answers</li>
+                    <li><span class="checkmark">✓</span> Field journals containing specific probability and confidence values (or, when applicable, documentation of why the AI hedged)</li>
+                    <li><span class="checkmark">✓</span> Students identifying patterns: confidence drops for longer timeframes, novel scenarios, limited-data domains</li>
+                    <li><span class="checkmark">✓</span> Students noticing the difference between training-data knowledge and real-time data access</li>
+                    <li><span class="checkmark">✓</span> Engagement with Experiment 4's meta-moment—students questioning human predictions too</li>
+                    <li><span class="checkmark">✓</span> Connections to yesterday's concepts appearing in conversations and reflections</li>
+                </ul>
+
+                <div class="warning-box">
+                    <strong>Red Flag:</strong> If students aren't documenting specific numbers (probability %, confidence %) or aren't asking follow-ups, intervene early. The pattern discovery depends on concrete observations. (Note: if the AI hedges and refuses to give a number, students should document the hedging language instead — that's still a concrete observation.)
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🏠 Homework / Field Journal</h2>
+                <p><strong>Required:</strong> Complete five field journal reflection questions (assessed for mastery points)</p>
+                <p><strong>Optional Extension:</strong> Track a prediction over time (weather, sports) and note how confidence changes as event approaches</p>
+                
+                <div class="info-box">
+                    <strong>Tomorrow's Prep:</strong> Review student field journals tonight to identify patterns the class discovered. You'll use these observations to launch Lesson 5.3's exploration of pattern recognition limits.
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>📌 Final Notes</h2>
+                <ul>
+                    <li>This lab succeeds when students become genuinely curious about the AI's reasoning</li>
+                    <li>Experiment 4's meta-moment is pedagogically powerful—embrace it fully</li>
+                    <li>Pattern discovery is the goal: when is the AI confident? When is it uncertain? Why?</li>
+                    <li>Cross-model variation is a feature, not a bug — different AI tools handling the same question differently is itself one of the most important AI literacy lessons students can learn</li>
+                    <li>Student observations today become tomorrow's starting point for pattern recognition limits</li>
+                    <li>Remember: 3 points = full credit. Students don't need to achieve exemplary level on every reflection.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
